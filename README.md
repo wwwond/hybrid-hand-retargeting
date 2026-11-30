@@ -17,7 +17,7 @@
           │
           ├─ 인식됨 ─▶ 손 좌표계 정규화 ─▶ 로봇 관절 각도 계산 ─┐
           │                                                   ├─▶ 범위 보정 ─▶ ROS2 ─▶ PyBullet
-          └─ 끊김 ───▶ 학습 모델이 직전 움직임으로 이어받음 ──┘
+          └─ 끊김 ───▶ 직전 값 유지 (옵션: 학습 모델) ───────┘
 ```
 
 | 노드 | 역할 | 토픽 |
@@ -79,7 +79,7 @@ $$q' = \frac{q - q^{open}}{q^{max} - q^{open}} \cdot q^{max}$$
 
 - 카메라 한 대라서, 손을 앞뒤로 기울이는 회전은 부정확합니다.
 - 1인 데이터입니다. 다른 사람의 손은 검증하지 않았습니다.
-- 현재 노드는 끊긴 구간에 학습 모델을 씁니다. 위 결과대로라면 직전 값 유지로 바꾸는 것이 맞습니다.
+- 위 결과에 따라 끊긴 구간은 기본으로 직전 값을 유지합니다. 학습 모델은 `--policy` 옵션으로 켤 수 있습니다.
 
 ---
 
@@ -112,6 +112,7 @@ cd ros2_ws && python -m colcon build --symlink-install && source install/setup.b
 ros2 run hand_teleop robot_hand
 # 터미널 2 — 시작 후 손을 활짝 펴고 3초 유지 (범위 보정)
 ros2 run hand_teleop hand_tracker
+# 끊긴 구간에 학습 모델을 쓰려면: ros2 run hand_teleop hand_tracker --policy
 ```
 
 ---

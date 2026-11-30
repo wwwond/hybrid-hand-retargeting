@@ -66,16 +66,21 @@ class HandTracker(Node):
         self.q_open = None if recal or not qf.exists() else np.load(qf)
         self.cbuf = []        # 캘리브레이션 수집 버퍼
 
-        ck = torch.load(BASE / "models/policy.pt", weights_only=False)
-        self.K, self.H = ck["K"], ck["H"]
-        self.xmu, self.xsd, self.dsd = ck["xmu"], ck["xsd"], ck["dsd"]
-        a = ck["arch"]
-        self.policy = nn.Sequential(
-            nn.Linear(a[0], a[1]), nn.ReLU(), nn.Dropout(0.1),
-            nn.Linear(a[1], a[2]), nn.ReLU(), nn.Dropout(0.1),
-            nn.Linear(a[2], a[3]))
-        self.policy.load_state_dict(ck["state_dict"])
-        self.policy.eval()
+        # 끊긴 구간 처리 — 기본: 마지막 값 유지 (2026-11-30 재평가에서 학습 모델보다 정확)
+        #                  --policy: 기존 학습 모델(models/policy.pt)이 이어받음
+        self.use_policy = "--policy" in sys.argv
+        self.K, self.H = 16, 40
+        if self.use_policy:
+            ck = torch.load(BASE / "models/policy.pt", weights_only=False)
+            self.K, self.H = ck["K"], ck["H"]
+            self.xmu, self.xsd, self.dsd = ck["xmu"], ck["xsd"], ck["dsd"]
+            a = ck["arch"]
+            self.policy = nn.Sequential(
+                nn.Linear(a[0], a[1]), nn.ReLU(), nn.Dropout(0.1),
+                nn.Linear(a[1], a[2]), nn.ReLU(), nn.Dropout(0.1),
+                nn.Linear(a[2], a[3]))
+            self.policy.load_state_dict(ck["state_dict"])
+            self.policy.eval()
 
         RetargetingConfig.set_default_urdf_dir(str(ASSETS))
         self.rt = RetargetingConfig.load_from_file(
@@ -161,17 +166,19 @@ class HandTracker(Node):
                 cv2.circle(frame, (int(p.x * w), int(p.y * h)), 3, (0, 255, 0), -1)
         else:
             self.gap += 1
-            if self.delta is None and len(self.buf) == self.K:
+            if self.use_policy and self.delta is None and len(self.buf) == self.K:
                 x = ((np.array(self.buf) - self.xmu) / self.xsd).ravel()
                 with torch.no_grad():
                     d = self.policy(torch.tensor(x[None], dtype=torch.float32))
                 d = d.numpy().reshape(self.H, 6) * self.dsd
                 self.delta = d - d[0]
-            if self.delta is not None and self.gap <= GAP_LIMIT:
+            if self.gap > GAP_LIMIT:
+                mode, col = "HOLD (timeout)", (0, 0, 255)
+            elif self.use_policy and self.delta is not None:
                 self.q = self.anchor + self.delta[min(self.gap - 1, self.H - 1)]
                 mode, col = f"POLICY  gap {self.gap}", (0, 200, 255)
-            else:
-                mode, col = "HOLD (timeout)", (0, 0, 255)
+            else:                   # 기본: 마지막 값 유지 (self.q 를 바꾸지 않음)
+                mode, col = f"HOLD  gap {self.gap}", (0, 200, 255)
 
         if self.q_open is None:
             q_out = self.q
