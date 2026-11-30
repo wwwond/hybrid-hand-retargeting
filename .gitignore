@@ -17,3 +17,7 @@ models/*.task
 # 편집 백업
 *.bak
 *.bak_*
+
+# 실험용 모델 (노드가 쓰는 policy.pt 만 저장소에 둠)
+models/*.pt
+!models/policy.pt

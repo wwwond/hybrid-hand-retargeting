@@ -1,0 +1,33 @@
+세션                                  사용    프레임  world   hold    라벨  손(handedness)          동작
+backlit_grasp_release_1790214219          697      0      0     -  -:697                   -
+bright_grasp_release_1790214112           791      0      0     -  -:791                   -
+dim_grasp_release_1790214159              662      0      0     -  -:662                   -
+dyn_left_1790416706                      1840   1840      0     -  Right:1840              -
+dyn_left_1790416780                      2794   2794      0     -  Right:1908, Left:886    -
+dyn_left_1790417028                       613    613      0     -  Right:612, Left:1       -
+dyn_left_1790417065                       325    325      0     -  Right:325               -
+dyn_left_1790417143                        75     75      0     -  Right:75                -
+dyn_left_1790417203                         0      0      0     -                          
+dyn_left_1790417256                         0      0      0     -                          
+dyn_left_1790417994                        41     41      0     -  Right:41                -
+normal_extremes_1790213982                975      0      0     -  -:975                   -
+normal_free_motion_1790214321             761      0      0     -  -:761                   -
+normal_partial_flex_1790214286            370      0      0     -  -:370                   -
+task_left_1790408204                    11155      0   6268     -  Right:11153, Left:2     rest, tip_pinch, open, large_diameter, lateral, index_extension
+task_left_1790413680                    10878  10878   6080     -  Right:10876, Left:2     rest, index_extension, open, tripod, lateral, small_diameter
+task_left_1790414080                    10913  10913   6028    OK  Right:10904, Left:9     rest, large_diameter, open, lateral, index_extension, tripod
+task_left_1790417900                      619    619    333     -  Right:615, Left:4       rest, large_diameter, open, small_diameter
+task_left_1790418010                     1315   1315    676     -  Right:1314, Left:1      rest, open, large_diameter, small_diameter
+task_left_1790418073                     3514   3514   2010     -  Right:3489, Left:25     rest, tripod, index_extension, small_diameter, open, tip_pinch
+task_left_1790418447                 *   4875   4875   4193    OK  Right:4857, Left:18     sweep_fast, sweep_slow, rotate_grasp, grasp_cycle, free_grasp, rest
+task_left_1790439137                 *   9805   9805   8579    OK  Right:9750, Left:55     sweep_fast, sweep_slow, grasp_cycle, free_grasp, rotate_grasp, rest
+task_left_1790439514                 *  10095  10095   8647    OK  Left:9956, Right:139    sweep_fast, sweep_slow, rotate_grasp, grasp_cycle, free_grasp, rest
+task_left_1790489302                 *   3525   3525   3077    OK  Right:3525              rotate_grasp, free_grasp, rest
+task_right_1790404625                    1334      0    853     -  -:1334                  rest, index_extension, tip_pinch, tripod, lateral, open
+task_right_1790405446                   10506      0   5920     -  -:10506                 rest, small_diameter, open, lateral, index_extension, tip_pinch
+task_right_1790405999                   10875      0   6068     -  -:10875                 rest, large_diameter, open, lateral, tripod, index_extension
+task_right_1790406400                   10951      0   6083     -  -:10951                 rest, tip_pinch, open, large_diameter, tripod, lateral
+task_right_1790411193                       0      0      0     -                          
+task_right_1790411337                    1768   1768   1045     -  Right:1768              rest, tip_pinch, open, large_diameter, small_diameter, tripod
+
+첫 세션 레코드 키 예시: ['frame_id', 'handedness', 'landmarks', 'phase', 'rep', 'task', 'ts', 'world_landmarks']
